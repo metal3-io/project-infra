@@ -7,7 +7,7 @@ config:
     instance_name: jenkins-staging
     jumphost_name: metal3-ci-jumphost # ID queried and passed
   # flavor: defaulted
-    image_id: c178c166-ae3c-4740-91e5-3468b5c70ffd
+    image_id: a013e56b-8c38-490f-aa5a-641de091cb2a
   # volume_size: defaulted
   # key_name: defaulted
   # network_name: defaulted
