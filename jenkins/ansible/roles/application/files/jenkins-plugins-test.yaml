@@ -108,7 +108,7 @@ json-api:
 json-path-api:
   version: 3.0.0-236.v4298487c9d01
 junit:
-  version: 1458.1460.vd53b_087eeb_2c
+  version: 1467.v1b_59deb_c0280
 mailer:
   version: 534.v1b_36f5864073
 matrix-auth:
@@ -136,7 +136,7 @@ pipeline-build-step:
 pipeline-graph-analysis:
   version: 254.v0f63a_a_447dca_
 pipeline-graph-view:
-  version: 1053.v9df19e6ceed2
+  version: 1152.ve452d3d08f98
 pipeline-groovy-lib:
   version: 822.vc95f70dea_db_7
 pipeline-input-step:
