@@ -6,13 +6,13 @@ antisamy-markup-formatter:
 apache-httpcomponents-client-4-api:
   version: 4.5.14-269.vfa_2321039a_83
 apache-httpcomponents-client-5-api:
-  version: 5.6.5-209.vd1010d57ee17
+  version: 5.6.5-210.vb_95c2c3fa_6c7
 asm-api:
   version: 9.11.1-226.vff833a_e4c58e
 bootstrap5-api:
-  version: 5.3.8-1048.va_c299057e35c
+  version: 5.3.9-1156.va_4c7fef67c56
 bouncycastle-api:
-  version: 2.30.1.86.2-310.v4655f6742752
+  version: 2.30.1.87-312.v7904f076cdfd
 branch-api:
   version: 2.1303.v9f3b_95dc329d
 built-on-column:
@@ -44,7 +44,7 @@ credentials-binding:
 dark-theme:
   version: 652.vea_da_dfea_e769
 display-url-api:
-  version: 2.217.va_6b_de84cc74b_
+  version: 2.226.vff1391f4a_9c4
 durable-task:
   version: 686.v80ff80875b_82
 echarts-api:
@@ -54,7 +54,7 @@ eddsa-api:
 extended-read-permission:
   version: 92.v1b_f0c20b_75db_
 favorite:
-  version: 2.267.vb_90d08408081
+  version: 2.275.v84e8229f6164
 font-awesome-api:
   version: 7.3.1-1013.v0835a_879ec6d
 git:
@@ -110,7 +110,7 @@ jquery3-api:
 json-api:
   version: 20260814-226.v20f9685d642c
 json-path-api:
-  version: 3.0.0-218.vcd4dd1355de2
+  version: 3.0.0-236.v4298487c9d01
 junit:
   version: 1458.1460.vd53b_087eeb_2c
 mailer:
@@ -130,7 +130,7 @@ okhttp-api:
 openstack-cloud:
   version: 1497.vc6d281a_595c9
 opentelemetry:
-  version: 3.1604.vff94ecdc8a_57
+  version: 3.1605.v37c3e29857e5
 opentelemetry-api:
   version: 1.54.1.102.v276c93ee966d
 oracle-cloud-infrastructure-devops:
@@ -166,7 +166,7 @@ plain-credentials:
 plugin-util-api:
   version: 7.1403.vd380b_c42e90c
 prism-api:
-  version: 1.30.0-741.v034eb_0b_0a_a_fa_
+  version: 1.30.0-830.v51e96b_cd8df4
 pubsub-light:
   version: '1.19'
 resource-disposer:
