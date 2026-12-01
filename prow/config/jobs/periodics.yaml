@@ -71,7 +71,7 @@ periodics:
     base_ref: main
   spec:
     containers:
-    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261028-c06373a3e
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261130-d4b241491
       command:
       - generic-autobumper
       args:
