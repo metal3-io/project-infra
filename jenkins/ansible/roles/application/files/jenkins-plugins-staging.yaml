@@ -16,11 +16,11 @@ bouncycastle-api:
 branch-api:
   version: 2.1303.v9f3b_95dc329d
 built-on-column:
-  version: '1.5'
+  version: '122.vf10eb_02ea_660'
 caffeine-api:
   version: 3.3.1-214.v18eb_56b_34920
 checks-api:
-  version: 440.v53a_b_6c39a_b_b_b_
+  version: 441.v54e82638ca_71
 cloud-stats:
   version: 423.v63f017a_f582c
 cloudbees-folder:
@@ -32,17 +32,17 @@ commons-lang3-api:
 commons-text-api:
   version: 1.15.0-218.va_61573470393
 config-file-provider:
-  version: 1013.v73c323e52b_1f
+  version: 1015.v4567853b_8df9
 configuration-as-code:
-  version: 2150.v9cb_6a_756737e
+  version: 2153.v419360f1db_66
 configuration-as-code-groovy:
   version: '1.1'
 credentials:
-  version: 1514.vb_01eb_014e7d4
+  version: 1521.v1e4763284417
 credentials-binding:
   version: 728.v902a_273b_8947
 dark-theme:
-  version: 652.vea_da_dfea_e769
+  version: 718.ve3a_e9f46de71
 display-url-api:
   version: 2.226.vff1391f4a_9c4
 durable-task:
@@ -66,7 +66,7 @@ github:
 github-api:
   version: 1.330-492.v3941a_032db_2a_
 github-branch-source:
-  version: 1986.v801e40614d00
+  version: 1988.v87ea_66346560
 github-oauth:
   version: 685.v53b_070455063
 gson-api:
@@ -94,7 +94,7 @@ javax-mail-api:
 jaxb:
   version: 2.3.9-143.v5979df3304e6
 jdk-tool:
-  version: 83.v417146707a_3d
+  version: 105.v6cc391d48d4c
 jersey2-api:
   version: 2.48-180.ve47b_264f849b_
 jersey3-api:
@@ -102,7 +102,7 @@ jersey3-api:
 jjwt-api:
   version: 0.13.0-141.vd58b_a_9592b_6c
 job-dsl:
-  version: 3732.v9a_c49a_61a_313
+  version: 3752.vb_199526b_20c3
 joda-time-api:
   version: 2.15.1-211.ve499f52b_da_33
 jquery3-api:
@@ -118,7 +118,7 @@ mailer:
 matrix-auth:
   version: '3.3'
 matrix-project:
-  version: 928.v1effc3f3a_236
+  version: 954.v656d2cf610c4
 mina-sshd-api-common:
   version: 2.20.1-199.v8ce76b_c93542
 mina-sshd-api-core:
@@ -128,7 +128,7 @@ oauth-credentials:
 okhttp-api:
   version: 5.5.0-242.v1482d48d3ea_3
 openstack-cloud:
-  version: 1497.vc6d281a_595c9
+  version: 1510.vc74311c35291
 opentelemetry:
   version: 3.1605.v37c3e29857e5
 opentelemetry-api:
@@ -172,7 +172,7 @@ pubsub-light:
 resource-disposer:
   version: '0.25'
 scm-api:
-  version: 728.vc30dcf7a_0df5
+  version: 732.v830c71a_cfed3
 script-security:
   version: 1436.1438.v3dc5ef7d16f2
 simple-theme-plugin:
@@ -192,7 +192,7 @@ sshd:
 structs:
   version: 362.va_b_695ef4fdf9
 theme-manager:
-  version: 368.v587224fde1f6
+  version: 369.v7cc1d6d0b_601
 thinBackup:
   version: 2.1.5
 timestamper:
