@@ -2,7 +2,8 @@
 appearance:
   themeManager:
     disableUserThemes: false
-    theme: "darkSystem" # use 'dark' for forcing the dark theme regardless of OS settings
+    theme:
+      dark: dark
   simpleTheme:
     elements:
     - jsUrl:
