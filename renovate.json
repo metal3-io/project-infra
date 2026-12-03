@@ -71,6 +71,9 @@
       "matchDatasources": ["jenkins-plugins"],
       "description": "Batch all Jenkins plugin updates into one weekly PR",
       "groupName": "Jenkins plugins",
+      "separateMajorMinor": false,
+      "constraints": { "jenkins": "2.580.3" },
+      "constraintsFiltering": "strict",
       "schedule": ["* 0-5 * * 1"]
     },
     {
@@ -87,7 +90,8 @@
       "description": "Jenkins LTS core bump: before merge, run jpm.py --allplugins --update to re-validate the plugin manifest against the new core. jpm.py reads this exact image tag via get_jenkins_version(). Only X.Y.Z-lts tags are tracked.",
       "groupName": "Jenkins LTS image",
       "addLabels": ["do-not-merge/hold"],
-      "minimumReleaseAge": "1 day"
+      "minimumReleaseAge": "1 day",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
       "matchDatasources": ["docker"],
@@ -112,6 +116,18 @@
       ],
       "datasourceTemplate": "docker",
       "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-lts$"
+    },
+    {
+      "customType": "regex",
+      "description": "Keep the Jenkins core constraint for plugin lookups in step with the Jenkins LTS image",
+      "managerFilePatterns": ["renovate.json"],
+      "matchStrings": [
+        "\"constraints\":\\s*\\{\\s*\"jenkins\":\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "depNameTemplate": "docker.io/jenkins/jenkins",
+      "datasourceTemplate": "docker",
+      "extractVersionTemplate": "^(?<version>\\d+\\.\\d+\\.\\d+)-lts$",
+      "versioningTemplate": "semver"
     },
     {
       "customType": "regex",
