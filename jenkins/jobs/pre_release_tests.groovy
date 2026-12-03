@@ -76,6 +76,15 @@ pipeline {
                 script {
                     sh './jenkins/image_building/build-image.sh'
                 }
+                // Put the raw image and its checksum in the Ironic image
+                // directory, where CAPM3 EnsureImage finds it.
+                sh '''
+                    raw_img="/opt/metal3/ironic/html/images/$(cat image_name.txt)-raw.img"
+                    sudo mkdir -p /opt/metal3/ironic/html/images
+                    sudo chown -R "$(id -un):$(id -gn)" /opt/metal3/ironic
+                    qemu-img convert -O raw "$(cat image_name.txt).qcow2" "$raw_img"
+                    sha256sum "$raw_img" | cut -d' ' -f1 > "$raw_img.sha256sum"
+                '''
             }
         }
         stage('Run e2e tests') {
