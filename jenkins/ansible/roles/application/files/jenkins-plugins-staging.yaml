@@ -123,6 +123,8 @@ mina-sshd-api-common:
   version: 2.20.1-199.v8ce76b_c93542
 mina-sshd-api-core:
   version: 2.20.1-199.v8ce76b_c93542
+nimbus-jose-jwt-api:
+  version: 10.11-15.v24b_c5b_fddeb_d
 oauth-credentials:
   version: 0.668.vb_431feb_d8a_4e
 okhttp-api:
