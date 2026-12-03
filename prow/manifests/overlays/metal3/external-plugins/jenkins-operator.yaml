@@ -36,7 +36,7 @@ spec:
       serviceAccountName: jenkins-operator
       containers:
       - name: jenkins-operator
-        image: us-docker.pkg.dev/k8s-infra-prow/images/jenkins-operator:v20261028-c06373a3e
+        image: us-docker.pkg.dev/k8s-infra-prow/images/jenkins-operator:v20261130-d4b241491
         args:
         - --config-path=/etc/config/config.yaml
         - --job-config-path=/etc/job-config
