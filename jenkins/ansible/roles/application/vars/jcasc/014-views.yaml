@@ -10,7 +10,6 @@ jenkins:
       - lastFailure
       - lastDuration
       - buildButton
-      - builtOnColumn
       includeRegex: ^metal3(_|-).*
       name: Metal3
   - list:
@@ -21,7 +20,6 @@ jenkins:
       - lastSuccess
       - lastFailure
       - lastDuration
-      - builtOnColumn
       - buildButton
       includeRegex: (^metal3_(artifactory|docker|daily|nordix|openstack_node|openstack_image)_.*|^metal3(_|-).*periodic.*|^metal3-daily-.*)
       name: Metal3 Periodic
