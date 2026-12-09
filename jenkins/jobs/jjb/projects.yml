@@ -128,12 +128,14 @@
         capm3_target_job: main-features
         ginkgo_focus: features
         num_nodes: 4
+        cni_provider: "cilium"
     - capm3_e2e_feature_tests_prow:
         capm3_target_job: main-features
         capm3_version: v1beta1
         suffix: "-v1beta1"
         ginkgo_focus: features
         num_nodes: 4
+        cni_provider: "cilium"
     - capm3_e2e_feature_tests_prow:
         job_prefix: metal3-periodic
         capm3_target_job: main-features
@@ -675,7 +677,8 @@
     target_branches:
     - 'main'
     jobs:
-    - dev_env_integration_tests_prow
+    - dev_env_integration_tests_prow:
+        cni_provider: "cilium"
     - dev_env_integration_tests_prow:
         job_prefix: metal3-periodic
         cni_provider: "cilium"
