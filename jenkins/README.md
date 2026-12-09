@@ -27,6 +27,10 @@ the commands below. The job result will be posted as a comment.
   v1beta2 and branch main on Ubuntu
 * **/test-centos-integration-main** run integration tests with CAPM3 API version
   v1beta2 and branch main on CentOS
+* **/metal3-ubuntu-e2e-integration-test-release-1-15** run integration tests with
+  CAPM3 API version v1beta2 and branch release-1.15 on Ubuntu
+* **/metal3-centos-e2e-integration-test-release-1-15** run integration tests with
+  CAPM3 API version v1beta2 and branch release-1.15 on CentOS
 * **/test-ubuntu-integration-release-1-14** run integration tests with CAPM3 API
   version v1beta2 and branch release-1.14 on Ubuntu
 * **/test-centos-integration-release-1-14** run integration tests with CAPM3 API
