@@ -132,6 +132,24 @@
         triggers:
         - timed: "0 0 * * *" # Runs every day at 0 am (2 am EET)
 - job-group:
+    name: release-1-15
+    capm3_target_branch: release-1-15
+    capi_version: v1beta2
+    capm3_version: v1beta2
+    capm3_release_branch: release-1.15
+    bmo_release_branch: release-0.15
+    target_branches:
+    - 'main'
+    - 'release-1.15'
+    - 'release-0.15'
+    jobs:
+    - capm3_e2e_basic_tests:
+        triggers: []
+    - capm3_e2e_basic_tests:
+        job_prefix: metal3-periodic
+        triggers:
+        - timed: "40 1 * * *" # Runs every day at 1:40 am (3:40 am EET)
+- job-group:
     name: release-1-14
     capm3_target_branch: release-1-14
     capi_version: v1beta2
@@ -198,6 +216,7 @@
     - centos
     jobs:
     - main
+    - release-1-15
     - release-1-14
     - release-1-13
     - release-1-12
@@ -207,6 +226,7 @@
     - leap
     jobs:
     - main
+    - release-1-15
     - release-1-14
     - release-1-13
     - release-1-12
