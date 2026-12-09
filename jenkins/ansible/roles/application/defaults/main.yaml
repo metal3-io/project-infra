@@ -8,7 +8,7 @@ config:
   app:
     path: /root
   images:
-    traefik: docker.io/library/traefik:3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17
+    traefik: docker.io/library/traefik:3.8.1@sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a
     socket-proxy: ghcr.io/wollomatic/socket-proxy:1.14.0@sha256:b9e5b7e320287ea329229c9cbe9c2f78492befe408c4510c6c76cd897696fa88
     jenkins: docker.io/jenkins/jenkins:2.580.3-lts@sha256:161ec15b027ea80911256552191034bf2aaede1aa39dd06ca1fef60d9b585be5
   quadlet:
