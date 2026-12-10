@@ -18,7 +18,7 @@ export IPAMRELEASE="v1.14.99"
 export NAMEPREFIX="baremetal-operator"
 export IPA_BASEURI=https://tarballs.opendev.org/openstack/ironic-python-agent/dib
 
-export CONTAINER_REGISTRY="registry.nordix.org/quay-io-proxy"
+export CONTAINER_REGISTRY="quay.io"
 export CAPM3_IMAGE="${CONTAINER_REGISTRY}/metal3-io/cluster-api-provider-metal3:main"
 export IPAM_IMAGE="${CONTAINER_REGISTRY}/metal3-io/ip-address-manager:main"
 export BARE_METAL_OPERATOR_IMAGE=${BARE_METAL_OPERATOR_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/baremetal-operator:main"}

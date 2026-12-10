@@ -63,8 +63,8 @@ export CAPM3REPO="${CAPM3REPO:-https://github.com/metal3-io/cluster-api-provider
 export CAPM3BRANCH="${CAPM3BRANCH:-${CAPM3RELEASEBRANCH}}"
 
 # Container image registry value to override the default value in m3-dev-env
-export CONTAINER_REGISTRY=${CONTAINER_REGISTRY:-"registry.nordix.org/quay-io-proxy"}
-export DOCKER_HUB_PROXY=${DOCKER_HUB_PROXY:-"registry.nordix.org/docker-hub-proxy"}
+export CONTAINER_REGISTRY=${CONTAINER_REGISTRY:-"quay.io"}
+export DOCKER_HUB_PROXY=${DOCKER_HUB_PROXY:-"docker.io"}
 
 # Proxy IPA's base URI value to override the default value in m3-dev-env
 export IPA_BASEURI="https://tarballs.opendev.org/openstack/ironic-python-agent/dib"
