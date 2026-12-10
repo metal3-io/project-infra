@@ -55,7 +55,8 @@ sudo mkdir -p /etc/docker
 sudo tee /etc/docker/daemon.json <<EOF
 {
   "features": {
-    "buildkit": true
+    "buildkit": true,
+    "containerd-snapshotter": true
   }
 }
 EOF

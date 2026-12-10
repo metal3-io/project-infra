@@ -31,7 +31,8 @@ sudo systemctl enable docker
 sudo tee /etc/docker/daemon.json <<EOF
 {
   "features": {
-    "buildkit": true
+    "buildkit": true,
+    "containerd-snapshotter": true
   },
   "ip-forward-no-drop": true
 }

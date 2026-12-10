@@ -12,6 +12,7 @@ ovmf:
 python3:
 python3-pip:
 qemu-kvm:
+skopeo:
 tree:
 vim:
 virt-manager:
