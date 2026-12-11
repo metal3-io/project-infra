@@ -6,7 +6,7 @@ antisamy-markup-formatter:
 apache-httpcomponents-client-4-api:
   version: 4.5.14-269.vfa_2321039a_83
 apache-httpcomponents-client-5-api:
-  version: 5.6.5-210.vb_95c2c3fa_6c7
+  version: 5.6.5-212.v736928cef226
 asm-api:
   version: 9.11.1-226.vff833a_e4c58e
 bootstrap5-api:
@@ -30,19 +30,19 @@ commons-lang3-api:
 commons-text-api:
   version: 1.15.0-218.va_61573470393
 configuration-as-code:
-  version: 2153.v419360f1db_66
+  version: 2158.v19094c26f825
 configuration-as-code-groovy:
   version: '1.1'
 credentials:
-  version: 1521.v1e4763284417
+  version: 1522.v3c31b_8ea_06fe
 credentials-binding:
   version: 728.v902a_273b_8947
 dark-theme:
-  version: 718.ve3a_e9f46de71
+  version: 720.vb_5f22549e48a_
 display-url-api:
   version: 2.226.vff1391f4a_9c4
 durable-task:
-  version: 686.v80ff80875b_82
+  version: 691.v5cfa_3c3da_a_03
 echarts-api:
   version: 6.1.0-1321.v86c4c5114494
 eddsa-api:
@@ -50,19 +50,19 @@ eddsa-api:
 extended-read-permission:
   version: 92.v1b_f0c20b_75db_
 favorite:
-  version: 2.275.v84e8229f6164
+  version: 2.281.vb_6ff730d4fb_3
 font-awesome-api:
   version: 7.3.1-1013.v0835a_879ec6d
 git:
-  version: 5.11.0
+  version: 5.11.1
 git-client:
-  version: 6.7.1
+  version: 6.7.2
 github:
-  version: 1.47.0
+  version: 1.48.0
 github-api:
   version: 1.330-492.v3941a_032db_2a_
 github-branch-source:
-  version: 1988.v87ea_66346560
+  version: 1989.v8b_98b_d4859b_7
 github-oauth:
   version: 685.v53b_070455063
 gson-api:
@@ -98,11 +98,11 @@ jersey3-api:
 jjwt-api:
   version: 0.13.0-141.vd58b_a_9592b_6c
 job-dsl:
-  version: 3752.vb_199526b_20c3
+  version: 3759.v91c1108cc4dd
 joda-time-api:
   version: 2.15.1-211.ve499f52b_da_33
 jquery3-api:
-  version: 3.7.1-687.v68d468e40b_30
+  version: 3.8.0-763.vde263c2767db_
 json-api:
   version: 20260814-226.v20f9685d642c
 json-path-api:
@@ -134,7 +134,7 @@ oracle-cloud-infrastructure-devops:
 oss-symbols-api:
   version: 477.v7197b_eb_3d8b_8
 pipeline-build-step:
-  version: 605.v00486e8f4b_3e
+  version: 609.v509153b_3e9ed
 pipeline-graph-analysis:
   version: 254.v0f63a_a_447dca_
 pipeline-graph-view:
@@ -142,7 +142,7 @@ pipeline-graph-view:
 pipeline-groovy-lib:
   version: 822.vc95f70dea_db_7
 pipeline-input-step:
-  version: 568.v0c9db_2652741
+  version: 569.v0f8e151653c2
 pipeline-model-api:
   version: 2.2293.v6e7193cec599
 pipeline-model-definition:
@@ -176,7 +176,7 @@ snakeyaml-api:
 snakeyaml-engine-api:
   version: 3.2-18.v885ed7ff698f
 ssh-agent:
-  version: 433.v9e73d67c3f74
+  version: 436.v00f1f2d49128
 ssh-credentials:
   version: 372.va_250881b_08cd
 sshd:
@@ -188,7 +188,7 @@ theme-manager:
 thinBackup:
   version: 2.1.5
 timestamper:
-  version: '1.30'
+  version: '1.32'
 token-macro:
   version: 477.vd4f0dc3cb_cf1
 trilead-api:
@@ -214,6 +214,6 @@ workflow-multibranch:
 workflow-scm-step:
   version: 487.v41313a_96b_65d
 workflow-step-api:
-  version: 724.v538c2362b_dfb_
+  version: 730.vdc9cb_b_1ea_43a_
 workflow-support:
   version: 1035.v6a_23b_e298a_5d
