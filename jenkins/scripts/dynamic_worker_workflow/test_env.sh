@@ -62,6 +62,21 @@ export METAL3BRANCH="${METAL3BRANCH:-main}"
 export CAPM3REPO="${CAPM3REPO:-https://github.com/metal3-io/cluster-api-provider-metal3}"
 export CAPM3BRANCH="${CAPM3BRANCH:-${CAPM3RELEASEBRANCH}}"
 
+# The CI image loads the pre-pulled images into Docker at boot (see
+# jenkins/image_building/dib_elements/ci-base/post-install.d/80-pre-pull-images).
+# "systemctl start" waits until the oneshot unit is complete. Older CI images
+# do not have the unit.
+if systemctl cat metal3-load-images.service > /dev/null 2>&1; then
+    sudo systemctl start metal3-load-images.service
+fi
+
+if [[ -r /etc/metal3-ci/images.env ]]; then
+    # shellcheck disable=SC1091
+    source /etc/metal3-ci/images.env
+    export DOCKER_REGISTRY_IMAGE
+    export KIND_NODE_IMAGE
+fi
+
 # Container image registry value to override the default value in m3-dev-env
 export CONTAINER_REGISTRY=${CONTAINER_REGISTRY:-"quay.io"}
 export DOCKER_HUB_PROXY=${DOCKER_HUB_PROXY:-"docker.io"}

@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Pre-pull the Docker Hub images that the CI jobs use into the CI image. Then
+# the jobs do not pull these images from Docker Hub at test time.
+#
+# The DIB chroot has no running Docker daemon. Thus this script saves each
+# image as an OCI archive, and the metal3-load-images unit loads the archives
+# into Docker at boot.
+
+set -euxo pipefail
+
+# Only Docker with the containerd image store keeps the digests on load. The
+# Ubuntu and CentOS CI images enable it in daemon.json. The Leap CI image uses
+# podman, and its "docker" command is not Docker.
+if ! grep -q '"containerd-snapshotter": true' /etc/docker/daemon.json 2> /dev/null; then
+  echo "Docker with the containerd image store is not configured. Skip the image pre-pull."
+  exit 0
+fi
+
+# Pin each image by digest. A build can override the values. The CI jobs use
+# these exact images: test_env.sh reads them from /etc/metal3-ci/images.env.
+# The names are the variables that metal3-dev-env and CAPM3 read.
+KIND_NODE_IMAGE="${KIND_NODE_IMAGE:-docker.io/kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5}"
+DOCKER_REGISTRY_IMAGE="${DOCKER_REGISTRY_IMAGE:-docker.io/library/registry:3.1.2@sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c}"
+IMAGES=("${KIND_NODE_IMAGE}" "${DOCKER_REGISTRY_IMAGE}")
+
+sudo mkdir -p /etc/metal3-ci
+# A value that a job sets itself has priority over the value in the file.
+sudo tee /etc/metal3-ci/images.env > /dev/null <<EOF
+KIND_NODE_IMAGE="\${KIND_NODE_IMAGE:-${KIND_NODE_IMAGE}}"
+DOCKER_REGISTRY_IMAGE="\${DOCKER_REGISTRY_IMAGE:-${DOCKER_REGISTRY_IMAGE}}"
+EOF
+
+IMAGE_DIR="/opt/metal3-ci/images"
+sudo mkdir -p "${IMAGE_DIR}"
+
+for image in "${IMAGES[@]}"; do
+  name="${image%@*}"
+  digest="${image#*@}"
+  # skopeo does not accept a reference with both a tag and a digest. Pull by
+  # digest, and write the tag into the archive.
+  archive="${IMAGE_DIR}/$(echo "${name}" | tr '/:' '__').tar"
+  sudo skopeo copy --all --preserve-digests --retry-times 3 \
+    "docker://${name%:*}@${digest}" "oci-archive:${archive}:${name}"
+done
+
+sudo tee /usr/local/bin/metal3-load-images > /dev/null <<'EOF'
+#!/usr/bin/env bash
+# Load the pre-pulled image archives into Docker. Then delete each archive to
+# free the disk space.
+set -euo pipefail
+shopt -s nullglob
+for archive in /opt/metal3-ci/images/*.tar; do
+  docker load --input "${archive}"
+  rm -f "${archive}"
+done
+EOF
+sudo chmod 0755 /usr/local/bin/metal3-load-images
+
+sudo tee /etc/systemd/system/metal3-load-images.service > /dev/null <<'EOF'
+[Unit]
+Description=Load the pre-pulled container images into Docker
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/metal3-load-images
+
+[Install]
+WantedBy=multi-user.target
+EOF
+sudo systemctl enable metal3-load-images.service
