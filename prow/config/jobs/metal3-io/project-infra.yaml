@@ -31,7 +31,7 @@ presubmits:
         env:
         - name: IS_CONTAINER
           value: "TRUE"
-        image: docker.io/pipelinecomponents/markdownlint-cli2:0.12.0@sha256:a3977fba9814f10d33a1d69ae607dc808e7a6470b2ba03e84c17193c0791aac0
+        image: docker.io/pipelinecomponents/markdownlint-cli2:0.14.43@sha256:d76e73e0211774a277818d80f0cde921ed14d44e88ed1729ab1f1b4c4aee2a0e
         imagePullPolicy: Always
   - name: shellcheck
     run_if_changed: '((\.sh)|^Makefile)$'
@@ -45,7 +45,7 @@ presubmits:
         env:
         - name: IS_CONTAINER
           value: "TRUE"
-        image: docker.io/koalaman/shellcheck-alpine:v0.11.0@sha256:9955be09ea7f0dbf7ae942ac1f2094355bb30d96fffba0ec09f5432207544002
+        image: docker.io/koalaman/shellcheck-alpine:v0.12.0@sha256:6c27438a73fe4eefccc8ec6043f212f3fa13c29d7588abc24338ecd11c4245dd
         imagePullPolicy: Always
   - name: groovylint
     run_if_changed: '(\.groovy|groovylint\.sh|\.groovylintrc\.json|^prow/config/jobs/metal3-io/project-infra\.yaml)$'
@@ -59,7 +59,7 @@ presubmits:
         env:
         - name: IS_CONTAINER
           value: "TRUE"
-        image: docker.io/nvuillam/npm-groovy-lint:v19.0.0@sha256:8a815bcf7f193d1ccf53091e56ee6bf9911ab0917ea4d361470096585fae0d99
+        image: docker.io/nvuillam/npm-groovy-lint:v19.0.2@sha256:103da339a6f0c03b09a3957c4f8ce07e4ae13432383c86c32ca59af119e6d2af
         imagePullPolicy: Always
   - name: spellcheck
     run_if_changed: '(\.md|spellcheck\.sh|.cspell-config.json)$'
@@ -73,7 +73,7 @@ presubmits:
         env:
         - name: IS_CONTAINER
           value: "TRUE"
-        image: ghcr.io/streetsidesoftware/cspell:10.2.2@sha256:927835516e284e4eaf24d1ab8ed5c3cfcdeaa9ce975b24c843c36432db239752
+        image: ghcr.io/streetsidesoftware/cspell:10.7.0@sha256:717c583d37631d329fc58c41319e8dddfb647b85af22ee259d7dadff11c15400
         imagePullPolicy: Always
   - name: renovate-config-validator
     run_if_changed: '(renovate\.json|renovate-validator\.sh)$'
