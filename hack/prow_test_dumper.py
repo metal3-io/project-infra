@@ -23,7 +23,6 @@ VERSION_SUPPORT_URL = (
     "docs/user-guide/src/version_support.md"
 )
 MAX_UNLOCKED_RELEASE_BRANCHES = 3
-MAX_DEPENDENCY_BOT_BRANCHES = 2
 RELEASE_BRANCH_PATTERN = re.compile(r"^release-(\d+)\.(\d+)(?:\.(\d+))?$")
 
 
@@ -231,8 +230,9 @@ def fetch_version_support() -> Dict[str, Dict[str, str]]:
             parts = [p.strip() for p in line.split("|")]
             if len(parts) >= 4 and re.match(r"^v?\d+\.\d+", parts[1]):
                 version = parts[1] if parts[1].startswith("v") else f"v{parts[1]}"
-                # Find the status column (contains Supported/Tested/EOL)
-                status = next((p for p in parts if p in ("Supported", "Tested", "EOL")), "")
+                # Find the status column (contains Supported/Tested/EOL, any case)
+                statuses = {"supported": "Supported", "tested": "Tested", "eol": "EOL"}
+                status = next((statuses[p.lower()] for p in parts if p.lower() in statuses), "")
                 if status:
                     result[current_repo][version] = status
     return result
@@ -400,8 +400,6 @@ def check_dependency_bot_branches(
             issues.append(msg)
             print(f"- Warning: failed to parse {path}: {e}")
             continue
-        if not tracked:
-            continue  # only targets main, skip
 
         for branch in tracked:
             if branch in locked_branches:
@@ -624,15 +622,11 @@ def main():
             if consecutive_locked >= 2:
                 break
 
-        # Check dependabot/renovate branch coverage
-        repo_support = all_version_support.get(repo)
-        if repo_support:
-            # Use version_support table: expect only Supported branches
-            expected = {version_to_branch(v) for v, s in repo_support.items()
-                        if s == "Supported"}
-        else:
-            # Fallback: expect only newest N unlocked branches
-            expected = set(unlocked_branches[:MAX_DEPENDENCY_BOT_BRANCHES])
+        # Check dependabot/renovate branch coverage: expect all unlocked
+        # branches, except those marked Tested in the version support table
+        tested = {version_to_branch(v) for v, s in all_version_support.get(repo, {}).items()
+                  if s == "Tested"}
+        expected = set(unlocked_branches) - tested
         all_issues.extend(check_dependency_bot_branches(
             owner, repo, github_token, locked_branches, expected
         ))
