@@ -50,6 +50,7 @@ config:
     protect: no
     session_timeout_minutes: 480 # upstream default is 30
     restart_allowed: no
+    force_jobs: no
     validate: no
     validation_critical: no
     plugin:

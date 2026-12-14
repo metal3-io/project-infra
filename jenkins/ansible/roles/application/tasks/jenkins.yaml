@@ -460,18 +460,18 @@
 
 - name: get job definitions
   git:
-    repo: https://gerrit.nordix.org/infra/cicd # NOTE: might be better to turn this into a sparse checkout as right now any change will trigger a JJB run
-    dest: "{{ jenkins_volume_path }}/cicd"
+    repo: https://github.com/metal3-io/project-infra.git # NOTE: might be better to turn this into a sparse checkout as right now any change will trigger a JJB run
+    dest: "{{ jenkins_volume_path }}/project-infra"
   register: cicd_checkout
 
 - name: deploy Metal³ jobs
   block:
   - name: test jobs
-    command: jjb-venv/bin/jenkins-jobs test --config-xml --recursive cicd/jjb/metal3
+    command: jjb-venv/bin/jenkins-jobs test --config-xml --recursive project-infra/jenkins/jobs/jjb
     changed_when: false
     register: jjb_test
   - name: update jobs
-    command: jjb-venv/bin/jenkins-jobs update --workers 4 --delete-old --recursive cicd/jjb/metal3
+    command: jjb-venv/bin/jenkins-jobs update --workers 4 --delete-old --recursive project-infra/jenkins/jobs/jjb
     when: jjb_test is success
   module_defaults:
     ansible.builtin.command:
@@ -485,5 +485,5 @@
   no_log: true
   when:
   - jenkins_present
-  - cicd_checkout is changed
+  - cicd_checkout is changed or config.jenkins.force_jobs | bool
   tags: jobs
