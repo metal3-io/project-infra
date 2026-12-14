@@ -196,22 +196,24 @@ presubmits:
       jenkins_operator: oci
     always_run: false
     optional: true
-  - name: metal3-centos-e2e-integration-test-release-1-15
-    branches:
-    - release-1.15
-    agent: jenkins
-    labels:
-      jenkins_operator: oci
-    always_run: false
-    optional: true
-  - name: metal3-ubuntu-e2e-integration-test-release-1-15
-    branches:
-    - release-1.15
-    agent: jenkins
-    labels:
-      jenkins_operator: oci
-    always_run: false
-    optional: true
+  # TODO: Enable integration tests. There should be a mechanism to build IPAM
+  # in the CAPM3 E2E before running these makes sense.
+  # - name: metal3-centos-e2e-integration-test-release-1-15
+  #   branches:
+  #   - release-1.15
+  #   agent: jenkins
+  #   labels:
+  #     jenkins_operator: oci
+  #   always_run: false
+  #   optional: true
+  # - name: metal3-ubuntu-e2e-integration-test-release-1-15
+  #   branches:
+  #   - release-1.15
+  #   agent: jenkins
+  #   labels:
+  #     jenkins_operator: oci
+  #   always_run: false
+  #   optional: true
   - name: metal3-centos-e2e-feature-test-release-1-15-pivoting
     branches:
     - release-1.15
