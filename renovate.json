@@ -104,6 +104,17 @@
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/",
       "minimumReleaseAge": "1 day",
       "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "matchDepNames": ["golang"],
+      "description": "Go toolchain: offer patch bumps separately from minor bumps",
+      "separateMinorPatch": true
+    },
+    {
+      "matchDepNames": ["golang"],
+      "description": "Go toolchain: patch bumps only, minor and major bumps are done by hand",
+      "matchUpdateTypes": ["major", "minor", "digest"],
+      "enabled": false
     }
   ],
   "customManagers": [
@@ -173,6 +184,16 @@
       "matchStrings": [
         "(?<depName>(?:[a-z0-9.-]+\\.)+[a-z]{2,}/[^:\\s]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+)"
       ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Bump Go toolchain version in the basic-checks image",
+      "managerFilePatterns": ["prow/container-images/basic-checks/Dockerfile"],
+      "matchStrings": [
+        "ARG GO_VERSION=(?<currentValue>\\d+\\.\\d+\\.\\d+)@(?<currentDigest>sha256:[a-f0-9]+)"
+      ],
+      "depNameTemplate": "golang",
       "datasourceTemplate": "docker"
     },
     {
