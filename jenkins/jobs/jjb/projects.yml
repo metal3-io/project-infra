@@ -897,6 +897,14 @@
         type:
         - pull:
             ginkgo_focus: " "
-        # This job runs the "optional" set, which currently includes only "upgrade" test
+            ginkgo_label_filter: "required"
+        # The groovy pipeline overrides ginkgo_focus (empty on main, "upgrade"
+        # on release branches), so the tier on main is selected by the label filter.
+        # This job runs the "optional" tier
         - optional-pull:
             ginkgo_focus: "upgrade"
+            ginkgo_label_filter: "optional"
+        # This job runs the "upgrade" tier
+        - upgrade-pull:
+            ginkgo_focus: "upgrade"
+            ginkgo_label_filter: "upgrade"

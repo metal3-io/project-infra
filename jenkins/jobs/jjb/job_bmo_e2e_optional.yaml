@@ -59,6 +59,10 @@
         name: GINKGO_FOCUS
         default: '{ginkgo_focus}'
         description: 'The focus test to run'
+    - string:
+        name: GINKGO_LABEL_FILTER
+        default: '{ginkgo_label_filter|optional}'
+        description: 'The Ginkgo label filter selecting the e2e tier (required, optional or upgrade)'
 
     properties:
     - build-discarder:
