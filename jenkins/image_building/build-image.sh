@@ -71,7 +71,7 @@ export DIB_DEV_USER_AUTHORIZED_KEYS="${current_dir}/authorized_keys"
 if [[ "${IMAGE_OS}" == "ubuntu" ]]; then
   export DIB_RELEASE=noble
   numeric_release=24.04
-  build_number=20261017
+  build_number=20261213
   # Setting upstrem Ubuntu 24.04 image
   export DIB_CLOUD_IMAGES="https://cloud-images.ubuntu.com/releases/${DIB_RELEASE}/release-${build_number}/"
   export BASE_IMAGE_FILE="${IMAGE_OS}-${numeric_release}-server-cloudimg-amd64.squashfs"
