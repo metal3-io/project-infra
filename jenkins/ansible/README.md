@@ -49,6 +49,40 @@ defaults [[host](./roles/host/defaults/main.yaml),
 - config.images.\* (_component image digests_)
 - config.grafana.protect (_no_)
 - config.traefik.host\_fqdn (_jenkins.apps.test.metal3.io_)
+- config.jenkins.restart\_allowed (_no_; _yes_ for staging)
+- config.jenkins.force\_jobs (_no_)
+
+#### config.jenkins.restart\_allowed
+
+Whether the playbook may restart the Jenkins service when a task changes
+something that requires it (plugins, secrets, container definition). When
+`no`, the changes are still applied but Jenkins keeps running the old state
+until it is restarted manually (`systemctl restart jenkins` on the host).
+The restart is not graceful: running builds are cut off, so put Jenkins into
+"Prepare for Shutdown" and wait for the builds to finish first.
+
+```shell
+# apply a Jenkins update without restarting
+ansible-playbook site.yaml -e env=test --tags jenkins \
+  -e '{"config":{"jenkins":{"restart_allowed":false}}}'
+
+# allow the restart, e.g. when updating plugins on an idle instance
+ansible-playbook site.yaml -e env=test --tags jenkins \
+  -e '{"config":{"jenkins":{"restart_allowed":true}}}'
+```
+
+#### config.jenkins.force\_jobs
+
+The job definitions are updated (`jenkins-jobs test` and `update`) only when
+the checkout of the job definitions changed since the previous run. Set this
+to `yes` to run both regardless, e.g. after a run with `--skip-tags jobs`
+already pulled new commits, or to re-apply the definitions after jobs were
+changed by hand in Jenkins.
+
+```shell
+ansible-playbook site.yaml -e env=test --tags jenkins \
+  -e '{"config":{"jenkins":{"force_jobs":true}}}'
+```
 
 ### Tags
 
