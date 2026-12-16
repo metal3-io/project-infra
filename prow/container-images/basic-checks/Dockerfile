@@ -1,4 +1,4 @@
-ARG GO_VERSION=1.26.5@sha256:3aff6657219a4d9c14e27fb1d8976c49c29fddb70ba835014f477e1c70636647
+ARG GO_VERSION=1.26.12@sha256:5f240956f965ebed294243ca174e775f8357e25d3a7bce8923d69c0909b08f7f
 FROM docker.io/golang:${GO_VERSION}
 
 # Install additional packages not present in regular golang image
