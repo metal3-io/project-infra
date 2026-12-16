@@ -93,9 +93,10 @@ else
     export BOOTSTRAP_CLUSTER="minikube"
 fi
 
-# CAPM3 main always uses docker and kind regardless of image OS
-if [[ "${REPO_BRANCH}" == "main" ]] &&
-   [[ "${REPO_NAME}" == "cluster-api-provider-metal3" ]]; then
+# CAPM3 always uses docker and kind regardless of image OS, starting with the
+# release-1.15 branch.
+if [[ "${REPO_NAME}" == "cluster-api-provider-metal3" ]] &&
+   { [[ "${REPO_BRANCH}" == "main" ]] || [[ "${REPO_BRANCH}" == "release-1.15" ]]; }; then
     export CONTAINER_RUNTIME="docker"
     export BOOTSTRAP_CLUSTER="kind"
 fi
