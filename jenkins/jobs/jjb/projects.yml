@@ -31,9 +31,9 @@
     capm3_version: v1beta2
     capm3_release_branch: main
     bmo_release_branch: main
-    k8s_version: v1.37.0
-    crictl_version: v1.36.0
-    crio_version: v1.36.4
+    k8s_version: v1.38.0
+    crictl_version: v1.38.0
+    crio_version: v1.37.5
     triggers: []
     jobs:
     - ci_image_building
@@ -188,31 +188,31 @@
         triggers:
         - timed: "0 2 * * *" # Runs every day at 2.00 UTC (4.00 EET)
     - capm3_e2e_k8s_upgrade_n3_tests_prow:
-        kubernetes_n0_version: v1.34.9
-        kubernetes_n1_version: v1.35.6
-        kubernetes_n2_version: v1.36.2
-        kubernetes_n3_version: v1.37.0
+        kubernetes_n0_version: v1.35.6
+        kubernetes_n1_version: v1.36.2
+        kubernetes_n2_version: v1.37.2
+        kubernetes_n3_version: v1.38.0
         exclude:
         - image_os: centos
     - capm3_e2e_k8s_upgrade_n3_tests_prow:
         job_prefix: metal3-periodic
-        kubernetes_n0_version: v1.34.9
-        kubernetes_n1_version: v1.35.6
-        kubernetes_n2_version: v1.36.2
-        kubernetes_n3_version: v1.37.0
+        kubernetes_n0_version: v1.35.6
+        kubernetes_n1_version: v1.36.2
+        kubernetes_n2_version: v1.37.2
+        kubernetes_n3_version: v1.38.0
         exclude:
         - image_os: centos
         triggers:
         - timed: "0 8 * * 6" # Runs every Saturday at 8 AM (10 AM EET)
     - capm3_e2e_k8s_in_place_upgrade_tests_prow:
-        k8s_version_upgrade_from: v1.36.2
-        k8s_version_upgrade_to: v1.37.0
+        k8s_version_upgrade_from: v1.37.2
+        k8s_version_upgrade_to: v1.38.0
         exclude:
         - image_os: ubuntu
     - capm3_e2e_k8s_in_place_upgrade_tests_prow:
         job_prefix: metal3-periodic
-        k8s_version_upgrade_from: v1.36.2
-        k8s_version_upgrade_to: v1.37.0
+        k8s_version_upgrade_from: v1.37.2
+        k8s_version_upgrade_to: v1.38.0
         exclude:
         - image_os: ubuntu
         triggers:
@@ -301,14 +301,14 @@
         triggers:
         - timed: "30 3 * * *" # Runs every day at 3.30 UTC (5.30 EET)
     - capm3_e2e_k8s_in_place_upgrade_tests_prow:
-        k8s_version_upgrade_from: v1.36.2
-        k8s_version_upgrade_to: v1.37.0
+        k8s_version_upgrade_from: v1.37.2
+        k8s_version_upgrade_to: v1.38.0
         exclude:
         - image_os: ubuntu
     - capm3_e2e_k8s_in_place_upgrade_tests_prow:
         job_prefix: metal3-periodic
-        k8s_version_upgrade_from: v1.36.2
-        k8s_version_upgrade_to: v1.37.0
+        k8s_version_upgrade_from: v1.37.2
+        k8s_version_upgrade_to: v1.38.0
         exclude:
         - image_os: ubuntu
         triggers:
@@ -397,14 +397,14 @@
         triggers:
         - timed: "30 3 * * *" # Runs every day at 3.30 UTC (5.30 EET)
     - capm3_e2e_k8s_in_place_upgrade_tests_prow:
-        k8s_version_upgrade_from: v1.36.2
-        k8s_version_upgrade_to: v1.37.0
+        k8s_version_upgrade_from: v1.37.2
+        k8s_version_upgrade_to: v1.38.0
         exclude:
         - image_os: ubuntu
     - capm3_e2e_k8s_in_place_upgrade_tests_prow:
         job_prefix: metal3-periodic
-        k8s_version_upgrade_from: v1.36.2
-        k8s_version_upgrade_to: v1.37.0
+        k8s_version_upgrade_from: v1.37.2
+        k8s_version_upgrade_to: v1.38.0
         exclude:
         - image_os: ubuntu
         triggers:
@@ -644,10 +644,10 @@
             - timed: "30 22 * * *" # Runs every day at 22.30 UTC (00.30 EET)
 
 - job-group:
-    name: k8s-upgrade-1-36-1-37
-    k8s_versions: 1-36-1-37
-    k8s_version_upgrade_from: v1.36.2
-    k8s_version_upgrade_to: v1.37.0
+    name: k8s-upgrade-1-37-1-38
+    k8s_versions: 1-37-1-38
+    k8s_version_upgrade_from: v1.37.2
+    k8s_version_upgrade_to: v1.38.0
     exclude:
     - image_os: centos
     jobs:
@@ -712,10 +712,10 @@
         triggers:
         - timed: "45 2 * * *" # Runs every day at 2.45 UTC (4.45 EET)
 - job-group:
-    name: k8s-upgrade-1-35-1-36
-    k8s_versions: 1-35-1-36
-    k8s_version_upgrade_from: v1.35.6
-    k8s_version_upgrade_to: v1.36.2
+    name: k8s-upgrade-1-36-1-37
+    k8s_versions: 1-36-1-37
+    k8s_version_upgrade_from: v1.36.2
+    k8s_version_upgrade_to: v1.37.2
     exclude:
     - image_os: centos
     jobs:
@@ -735,10 +735,10 @@
         triggers:
         - timed: "45 3 * * *" # Runs every day at 3.45 UTC (5.45 EET)
 - job-group:
-    name: k8s-upgrade-1-34-1-35
-    k8s_versions: 1-34-1-35
-    k8s_version_upgrade_from: v1.34.9
-    k8s_version_upgrade_to: v1.35.6
+    name: k8s-upgrade-1-35-1-36
+    k8s_versions: 1-35-1-36
+    k8s_version_upgrade_from: v1.35.6
+    k8s_version_upgrade_to: v1.36.2
     capi_version: v1beta1
     capm3_version: v1beta1
     exclude:
@@ -762,14 +762,14 @@
         exclude:
         - image_os: ubuntu
     - capm3_e2e_k8s_upgrade_pre_release_tests_prow:
-        k8s_version_upgrade_from: v1.34.9
+        k8s_version_upgrade_from: v1.35.6
         exclude:
         - image_os: centos
     - capm3_e2e_k8s_upgrade_pre_release_tests_prow:
         # TODO: This job is not used. It has no trigger, so it is identical to the
         # PR job above, except it is named "metal3-periodic-*".
         job_prefix: metal3-periodic
-        k8s_version_upgrade_from: v1.34.9
+        k8s_version_upgrade_from: v1.35.6
         exclude:
         - image_os: centos
 
@@ -786,9 +786,9 @@
     - capm3-release-1-13
     - capm3-release-1-12
     - clusterctl-upgrade
+    - k8s-upgrade-1-37-1-38
     - k8s-upgrade-1-36-1-37
     - k8s-upgrade-1-35-1-36
-    - k8s-upgrade-1-34-1-35
     - k8s-pre-release
 
 - job-group:
