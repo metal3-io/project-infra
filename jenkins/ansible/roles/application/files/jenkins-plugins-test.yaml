@@ -1,6 +1,6 @@
 ---
 ansicolor:
-  version: 542.v03d235fee02d
+  version: 555.ve3080cb_b_7789
 antisamy-markup-formatter:
   version: 173.v680e3a_b_69ff3
 apache-httpcomponents-client-4-api:
@@ -30,11 +30,11 @@ commons-lang3-api:
 commons-text-api:
   version: 1.15.0-218.va_61573470393
 configuration-as-code:
-  version: 2158.v19094c26f825
+  version: 2160.v83dd55ee0c65
 configuration-as-code-groovy:
   version: '1.1'
 credentials:
-  version: 1522.v3c31b_8ea_06fe
+  version: 1525.va_cb_e1fa_4cc2a_
 credentials-binding:
   version: 728.v902a_273b_8947
 dark-theme:
@@ -42,9 +42,9 @@ dark-theme:
 display-url-api:
   version: 2.226.vff1391f4a_9c4
 durable-task:
-  version: 691.v5cfa_3c3da_a_03
+  version: 693.v48cb_3a_dd448a_
 echarts-api:
-  version: 6.1.0-1321.v86c4c5114494
+  version: 6.1.0-1392.v4a_7d145e6d11
 eddsa-api:
   version: 0.3.0.1-29.v67e9a_1c969b_b_
 extended-read-permission:
@@ -56,7 +56,7 @@ font-awesome-api:
 git:
   version: 5.11.1
 git-client:
-  version: 6.7.2
+  version: 6.7.3
 github:
   version: 1.48.0
 github-api:
@@ -70,13 +70,13 @@ gson-api:
 instance-identity:
   version: 203.v15e81a_1b_7a_38
 ionicons-api:
-  version: 94.vcc3065403257
+  version: 113.ve4e1b_0b_09616
 jackson-annotations2-api:
   version: 2.23-28.v3db_d0f5f2387
 jackson2-api:
   version: 2.22.4-449.v4ee9f4ec4123
 jackson3-api:
-  version: 3.3.0-106.v7fce5d2b_e547
+  version: 3.3.1-111.v6000059532de
 jakarta-activation-api:
   version: 2.1.4-1
 jakarta-mail-api:
@@ -100,11 +100,11 @@ jjwt-api:
 job-dsl:
   version: 3759.v91c1108cc4dd
 joda-time-api:
-  version: 2.15.1-211.ve499f52b_da_33
+  version: 2.15.2-217.veb_c26565f52f
 jquery3-api:
   version: 3.8.0-763.vde263c2767db_
 json-api:
-  version: 20260814-226.v20f9685d642c
+  version: 20261213-235.v45ea_a_9ef118b_
 json-path-api:
   version: 3.0.0-236.v4298487c9d01
 junit:
@@ -120,7 +120,7 @@ mina-sshd-api-common:
 mina-sshd-api-core:
   version: 2.20.1-199.v8ce76b_c93542
 nimbus-jose-jwt-api:
-  version: 10.11-15.v24b_c5b_fddeb_d
+  version: 10.11.1-19.v408a_c5066329
 oauth-credentials:
   version: 0.668.vb_431feb_d8a_4e
 okhttp-api:
@@ -144,23 +144,23 @@ pipeline-groovy-lib:
 pipeline-input-step:
   version: 569.v0f8e151653c2
 pipeline-model-api:
-  version: 2.2293.v6e7193cec599
+  version: 2.2296.vdf475b_647b_d8
 pipeline-model-definition:
-  version: 2.2293.v6e7193cec599
+  version: 2.2296.vdf475b_647b_d8
 pipeline-model-extensions:
-  version: 2.2293.v6e7193cec599
+  version: 2.2296.vdf475b_647b_d8
 pipeline-rest-api:
   version: '2.41'
 pipeline-stage-step:
   version: 345.va_96187909426
 pipeline-stage-tags-metadata:
-  version: 2.2293.v6e7193cec599
+  version: 2.2296.vdf475b_647b_d8
 pipeline-stage-view:
   version: '2.41'
 plain-credentials:
   version: 199.v9f8e1f741799
 plugin-util-api:
-  version: 7.1403.vd380b_c42e90c
+  version: 7.1450.v332b_9d8a_c2df
 prism-api:
   version: 1.30.0-830.v51e96b_cd8df4
 pubsub-light:
@@ -202,9 +202,9 @@ woodstox-core-api:
 workflow-api:
   version: 1429.v7a_1b_efb_a_f7c5
 workflow-basic-steps:
-  version: 1129.v60e3c7e6654d
+  version: 1135.va_71e373564a_3
 workflow-cps:
-  version: 4403.4405.va_b_cdb_b_d0b_89f
+  version: 4407.v05c0cb_8fb_827
 workflow-durable-task-step:
   version: 1479.v56e587f413a_7
 workflow-job:
@@ -214,6 +214,6 @@ workflow-multibranch:
 workflow-scm-step:
   version: 487.v41313a_96b_65d
 workflow-step-api:
-  version: 730.vdc9cb_b_1ea_43a_
+  version: 741.v5263d8b_93a_2b_
 workflow-support:
   version: 1035.v6a_23b_e298a_5d
