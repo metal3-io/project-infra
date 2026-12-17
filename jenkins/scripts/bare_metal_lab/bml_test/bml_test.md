@@ -1,5 +1,8 @@
 # Bare Metal Lab (BML) Test Overview
 
+**Note:** These scripts are kept so that stakeholders can use them in their own
+baremetal labs. The upstream Metal3 CI does not run this test.
+
 The BML test deploys and validates Metal3 on real bare metal servers. It
 automates the full lifecycle: bootstrapping a management cluster
 (using kind), provisioning bare metal hosts, deploying a CNI,

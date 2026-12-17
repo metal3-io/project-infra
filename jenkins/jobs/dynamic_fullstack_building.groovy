@@ -1,3 +1,7 @@
+// NOTE: the Jenkins job running this pipeline (fullstack_project_infra_building_test_prow)
+// is temporarily disabled because it needs rework, see
+// jenkins/jobs/jjb/job_fullstack_project_infra_building_test_prow.yml
+
 // Global variables
 def TIMEOUT = 5400, ci_git_url, ci_git_branch, ci_git_base, refspec, agent_label
 def UPDATED_REPO, BUILD_TAG, GINKGO_SKIP, CURRENT_START_TIME, CURRENT_END_TIME, GRAFANA_VIEW

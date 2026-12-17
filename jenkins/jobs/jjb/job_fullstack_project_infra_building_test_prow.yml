@@ -29,7 +29,8 @@
     description: "Build and test a Metal3 cluster stack from source."
     project-type: pipeline
     defaults: global
-    disabled: false
+    # NOTE: temporarily disabled because the job needs rework
+    disabled: true
     concurrent: true
     parameters:
     - string:
