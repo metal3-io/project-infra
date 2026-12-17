@@ -7,6 +7,6 @@ collections:
 - name: containers.podman
   version: 1.19.0
 - name: openstack.cloud
-  version: 2.5.0
+  version: 2.6.0
 - name: oracle.oci
   version: 5.5.0
