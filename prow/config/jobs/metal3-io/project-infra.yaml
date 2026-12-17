@@ -5,7 +5,7 @@ presubmits:
     decorate: true
     spec:
       containers:
-      - image: us-docker.pkg.dev/k8s-infra-prow/images/checkconfig:v20261028-c06373a3e
+      - image: us-docker.pkg.dev/k8s-infra-prow/images/checkconfig:v20261130-d4b241491
         command:
         - checkconfig
         args:
