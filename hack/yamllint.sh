@@ -84,6 +84,6 @@ else
         --volume "${PWD}:/workdir:ro,z" \
         --entrypoint sh \
         --workdir /workdir \
-        docker.io/pipelinecomponents/yamllint:0.35.13@sha256:5ab5eb7da0ed5e606b07c1723fc8b275e925189f70ac259b26b7329cb5f8f44d \
+        docker.io/pipelinecomponents/yamllint:0.35.31@sha256:644191058411517e83dc0618c734a668dda774e1e4f9bc08e46a8893743910b1 \
         /workdir/hack/yamllint.sh "$@"
 fi
