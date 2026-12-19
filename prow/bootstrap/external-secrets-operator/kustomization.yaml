@@ -9,7 +9,7 @@ helmCharts:
   repo: https://charts.external-secrets.io
   releaseName: external-secrets
   namespace: external-secrets
-  version: 2.15.0
+  version: 3.0.0
   valuesInline:
     global:
       nodeSelector:
