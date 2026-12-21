@@ -51,6 +51,8 @@ defaults [[host](./roles/host/defaults/main.yaml),
 - config.traefik.host\_fqdn (_jenkins.apps.test.metal3.io_)
 - config.jenkins.restart\_allowed (_no_; _yes_ for staging)
 - config.jenkins.force\_jobs (_no_)
+- config.jenkins.jobs.repo (`https://github.com/metal3-io/project-infra.git`)
+- config.jenkins.jobs.branch (_main_)
 
 #### config.jenkins.restart\_allowed
 
@@ -83,6 +85,21 @@ changed by hand in Jenkins.
 ansible-playbook site.yaml -e env=test --tags jenkins \
   -e '{"config":{"jenkins":{"force_jobs":true}}}'
 ```
+
+#### config.jenkins.jobs.repo and config.jenkins.jobs.branch
+
+The Git repository and branch the job definitions are taken from. Override
+them to try out job definitions from a fork or a branch before they are merged:
+
+```shell
+ansible-playbook site.yaml -e env=test --tags jenkins \
+  -e '{"config":{"jenkins":{"jobs":{"repo":"https://github.com/<org or user>/project-infra.git","branch":"<branch>"}}}}'
+```
+
+Jobs that are missing from that branch are deleted from Jenkins, so keep the
+branch up to date with `main`. Only the job definitions come from there: the
+jobs still load their pipeline scripts from the repository and branch set in
+the job definitions. The next run without the override applies `main` again.
 
 ### Tags
 
