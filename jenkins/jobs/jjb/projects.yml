@@ -397,14 +397,14 @@
         triggers:
         - timed: "30 3 * * *" # Runs every day at 3.30 UTC (5.30 EET)
     - capm3_e2e_k8s_in_place_upgrade_tests_prow:
-        k8s_version_upgrade_from: v1.37.2
-        k8s_version_upgrade_to: v1.38.0
+        k8s_version_upgrade_from: v1.36.2
+        k8s_version_upgrade_to: v1.37.0
         exclude:
         - image_os: ubuntu
     - capm3_e2e_k8s_in_place_upgrade_tests_prow:
         job_prefix: metal3-periodic
-        k8s_version_upgrade_from: v1.37.2
-        k8s_version_upgrade_to: v1.38.0
+        k8s_version_upgrade_from: v1.36.2
+        k8s_version_upgrade_to: v1.37.0
         exclude:
         - image_os: ubuntu
         triggers:
@@ -681,6 +681,14 @@
         capm3_version: v1beta2
         triggers:
         - timed: "25 3 * * *" # Runs every day at 3.25 UTC (5.25 EET)
+- job-group:
+    name: k8s-upgrade-1-36-1-37
+    k8s_versions: 1-36-1-37
+    k8s_version_upgrade_from: v1.36.2
+    k8s_version_upgrade_to: v1.37.0
+    exclude:
+    - image_os: centos
+    jobs:
     - capm3_e2e_k8s_upgrade_tests_prow:
         capm3_release_branch: release-1.14
         bmo_release_branch: release-0.14
@@ -712,10 +720,12 @@
         triggers:
         - timed: "45 2 * * *" # Runs every day at 2.45 UTC (4.45 EET)
 - job-group:
-    name: k8s-upgrade-1-36-1-37
-    k8s_versions: 1-36-1-37
-    k8s_version_upgrade_from: v1.36.2
-    k8s_version_upgrade_to: v1.37.2
+    name: k8s-upgrade-1-35-1-36
+    k8s_versions: 1-35-1-36
+    k8s_version_upgrade_from: v1.35.6
+    k8s_version_upgrade_to: v1.36.2
+    capi_version: v1beta1
+    capm3_version: v1beta1
     exclude:
     - image_os: centos
     jobs:
@@ -734,15 +744,6 @@
         capm3_version: v1beta1
         triggers:
         - timed: "45 3 * * *" # Runs every day at 3.45 UTC (5.45 EET)
-- job-group:
-    name: k8s-upgrade-1-35-1-36
-    k8s_versions: 1-35-1-36
-    k8s_version_upgrade_from: v1.35.6
-    k8s_version_upgrade_to: v1.36.2
-    capi_version: v1beta1
-    capm3_version: v1beta1
-    exclude:
-    - image_os: centos
 
 - job-group:
     name: k8s-pre-release
