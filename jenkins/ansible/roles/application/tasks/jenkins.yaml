@@ -460,8 +460,9 @@
 
 - name: get job definitions
   git:
-    repo: https://github.com/metal3-io/project-infra.git # NOTE: might be better to turn this into a sparse checkout as right now any change will trigger a JJB run
+    repo: "{{ config.jenkins.jobs.repo }}" # NOTE: might be better to turn this into a sparse checkout as right now any change will trigger a JJB run
     dest: "{{ jenkins_volume_path }}/project-infra"
+    version: "{{ config.jenkins.jobs.branch }}"
   register: cicd_checkout
 
 - name: deploy Metal³ jobs

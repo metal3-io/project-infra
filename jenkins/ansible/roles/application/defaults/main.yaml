@@ -51,6 +51,9 @@ config:
     session_timeout_minutes: 480 # upstream default is 30
     restart_allowed: no
     force_jobs: no
+    jobs:
+      repo: https://github.com/metal3-io/project-infra.git
+      branch: main
     validate: no
     validation_critical: no
     plugin:
