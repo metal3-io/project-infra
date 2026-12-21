@@ -23,6 +23,13 @@
 # This file contains job template definition for node image building tests.
 # This job can be triggered manually or through a Github pull request. It creates a
 # pipeline job. The pipeline scripts are maintained in metal3-io/project-infra repository.
+#
+# NOTE: when this job is triggered as a presubmit test (PR test command), only
+# the modifications related to the image building are tested. There is no
+# presubmit test for modifications done to the pipeline script or to the upload,
+# promote and verification processes. Those processes require infra credentials,
+# so they always run from the main branch and are restricted from on demand PR
+# tests.
 
 - job-template:
     id: node_image_building
@@ -106,10 +113,12 @@
       scm:
       - git:
           url: "{ci_github_repo}"
+          # The pipeline script is always taken from main and never from the PR
+          # under test, since the pipeline binds credentials
           branches:
-          - '$PULL_PULL_SHA'
+          - 'main'
           name: 'origin'
-          refspec: '+refs/pull/*/head:refs/remotes/origin/pr/* +refs/heads/*:refs/remotes/origin/*'
+          refspec: '+refs/heads/*:refs/remotes/origin/*'
           wipe-workspace: true
           honor-refspec: true
           shallow-clone: false
