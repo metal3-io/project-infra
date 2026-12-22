@@ -76,38 +76,6 @@ def runOsvScan = { String repoName, String refType, String ref, String repoUrl, 
             echo 'id = "GHSA-x744-4wpc-v9h2"' >> config.toml
             echo 'reason = "docker/docker vulnerability with no fix available; only affects test dependencies."' >> config.toml
         '''
-        // x/crypto vulnerabilities; do not want to bump go version for the current
-        // active CAPM3 release line.
-        def xcryptoIgnoredBranches = [
-            'CAPM3': ~/^release-1\.13$/,
-        ]
-        if (xcryptoIgnoredBranches[repoName]?.matcher(ref)?.matches()) {
-            ['GO-2026-5013', 'GO-2026-5017', 'GO-2026-5018', 'GO-2026-5019', 'GO-2026-5020', 'GO-2026-5932', 'GO-2026-6354', 'GO-2026-6355'].each { vulnId ->
-                sh """
-                    echo '' >> config.toml
-                    echo '[[IgnoredVulns]]' >> config.toml
-                    echo 'id = "${vulnId}"' >> config.toml
-                    echo 'reason = "x/crypto bump would require a newer Go version;"' >> config.toml
-                """
-            }
-        }
-
-        // containerd/containerd; no fix available, only valid for the test
-        // framework anyway on the active CAPM3 release branch.
-        def containerdIgnoredBranches = [
-            'CAPM3': ~/^release-1\.13$/,
-        ]
-        if (containerdIgnoredBranches[repoName]?.matcher(ref)?.matches()) {
-            ['GO-2026-5064', 'GO-2026-5338', 'GO-2026-5622'].each { vulnId ->
-                sh """
-                    echo '' >> config.toml
-                    echo '[[IgnoredVulns]]' >> config.toml
-                    echo 'id = "${vulnId}"' >> config.toml
-                    echo 'reason = "containerd only used by tests and there is no fix."' >> config.toml
-                """
-            }
-        }
-
         def label   = "${repoName}-${refType}-${ref}".replace('/', '_')
         def outFile = "${WORKSPACE}/results/${repoName}_${refType}_${ref}.txt".replace('/', '_')
         sh """
@@ -187,6 +155,8 @@ pipeline {
                         .split('\\n')
                         .findAll { branch -> branch }
 
+                        // OSV-Scanner covers main and each repo's two latest release branches;
+                        // for CAPM3, these are currently release-1.15 and release-1.14.
                         CAPM3_BRANCHES.add(mainBranch)
                         BMO_BRANCHES.add(mainBranch)
                         IPAM_BRANCHES.add(mainBranch)
