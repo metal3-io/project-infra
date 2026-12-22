@@ -23,6 +23,9 @@ triggered on PR from metal3-dev-env, baremetal-operator, ironic-image,
 ip-address-manager and cluster-api-provider-metal3 repositories by commenting
 the commands below. The job result will be posted as a comment.
 
+For ip-address-manager, dedicated Prow presubmits are configured for `main` and
+release branches `release-1.13`, `release-1.14`, and `release-1.15`.
+
 * **/test-ubuntu-integration-main** run integration tests with CAPM3 API version
   v1beta2 and branch main on Ubuntu
 * **/test-centos-integration-main** run integration tests with CAPM3 API version
@@ -39,10 +42,6 @@ the commands below. The job result will be posted as a comment.
   version v1beta2 and branch release-1.13 on Ubuntu
 * **/test-centos-integration-release-1-13** run integration tests with CAPM3 API
   version v1beta2 and branch release-1.13 on CentOS
-* **/test-ubuntu-integration-release-1-12** run integration tests with CAPM3 API
-  version v1beta1 and branch release-1.12 on Ubuntu
-* **/test-centos-integration-release-1-12** run integration tests with CAPM3 API
-  version v1beta1 and branch release-1.12 on CentOS
 
 ### E2E tests
 
