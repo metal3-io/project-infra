@@ -1,12 +1,12 @@
 ---
 ansicolor:
-  version: 555.ve3080cb_b_7789
+  version: 562.v03df559b_e475
 antisamy-markup-formatter:
   version: 173.v680e3a_b_69ff3
 apache-httpcomponents-client-4-api:
   version: 4.5.14-269.vfa_2321039a_83
 apache-httpcomponents-client-5-api:
-  version: 5.6.5-212.v736928cef226
+  version: 5.7-214.v2c6ecd1b_09e1
 asm-api:
   version: 9.11.1-226.vff833a_e4c58e
 bootstrap5-api:
@@ -38,7 +38,7 @@ configuration-as-code:
 configuration-as-code-groovy:
   version: '1.1'
 credentials:
-  version: 1525.va_cb_e1fa_4cc2a_
+  version: 1526.v40935b_b_7199d
 credentials-binding:
   version: 728.v902a_273b_8947
 dark-theme:
@@ -48,13 +48,13 @@ display-url-api:
 durable-task:
   version: 693.v48cb_3a_dd448a_
 echarts-api:
-  version: 6.1.0-1392.v4a_7d145e6d11
+  version: 6.1.0-1396.v0cc8ccf1dfee
 eddsa-api:
   version: 0.3.0.1-29.v67e9a_1c969b_b_
 extended-read-permission:
   version: 92.v1b_f0c20b_75db_
 favorite:
-  version: 2.281.vb_6ff730d4fb_3
+  version: 2.295.v017616f2a_22f
 font-awesome-api:
   version: 7.3.1-1013.v0835a_879ec6d
 git:
@@ -116,7 +116,7 @@ junit:
 mailer:
   version: 534.v1b_36f5864073
 matrix-auth:
-  version: '3.3'
+  version: '3.3.1'
 matrix-project:
   version: 954.v656d2cf610c4
 mina-sshd-api-common:
@@ -168,7 +168,7 @@ plain-credentials:
 plugin-util-api:
   version: 7.1450.v332b_9d8a_c2df
 prism-api:
-  version: 1.30.0-830.v51e96b_cd8df4
+  version: 1.30.0-856.va_76f3333a_226
 pubsub-light:
   version: '1.19'
 resource-disposer:
@@ -194,7 +194,7 @@ sshd:
 structs:
   version: 362.va_b_695ef4fdf9
 theme-manager:
-  version: 369.v7cc1d6d0b_601
+  version: 371.v8495c7d6a_944
 thinBackup:
   version: 2.1.5
 timestamper:
@@ -214,7 +214,7 @@ workflow-api:
 workflow-basic-steps:
   version: 1135.va_71e373564a_3
 workflow-cps:
-  version: 4407.v05c0cb_8fb_827
+  version: 4408.vea_33348fc2a_f
 workflow-durable-task-step:
   version: 1479.v56e587f413a_7
 workflow-job:
