@@ -42,6 +42,43 @@ presubmits:
           value: "TRUE"
         image: ghcr.io/streetsidesoftware/cspell:10.2.2@sha256:927835516e284e4eaf24d1ab8ed5c3cfcdeaa9ce975b24c843c36432db239752
         imagePullPolicy: Always
+  - name: pr-link-check
+    branches:
+    - main
+    run_if_changed: '\.md$'
+    optional: true
+    decorate: true
+    extra_refs:
+    - org: metal3-io
+      repo: project-infra
+      base_ref: main
+    spec:
+      containers:
+      - args:
+        - /home/prow/go/src/github.com/metal3-io/project-infra/hack/pr-link-check.sh
+        command:
+        - sh
+        image: docker.io/lycheeverse/lychee:0.24.2-alpine@sha256:2255c0b916cc8fc4193f59a4549358a6bae0f7d4ea16b5e1dd4c3b2733c35504
+        imagePullPolicy: Always
+        securityContext:
+          runAsUser: 0
+  - name: yamllint
+    branches:
+    - main
+    run_if_changed: '((\.ya?ml)|(\.md)|(hack/yamllint\.sh))$'
+    optional: true
+    decorate: true
+    spec:
+      containers:
+      - args:
+        - ./hack/yamllint.sh
+        command:
+        - sh
+        env:
+        - name: IS_CONTAINER
+          value: "TRUE"
+        image: docker.io/pipelinecomponents/yamllint:0.35.13@sha256:5ab5eb7da0ed5e606b07c1723fc8b275e925189f70ac259b26b7329cb5f8f44d
+        imagePullPolicy: Always
   - name: metal3-quick-start-test
     agent: jenkins
     labels:
