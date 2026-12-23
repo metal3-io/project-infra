@@ -66,12 +66,6 @@ presubmits:
       jenkins_operator: oci
     always_run: false
     optional: true
-  - name: metal3-dev-env-integration-test-centos-release-1-12
-    agent: jenkins
-    labels:
-      jenkins_operator: oci
-    always_run: false
-    optional: true
   - name: metal3-dev-env-integration-test-ubuntu-main
     agent: jenkins
     labels:
@@ -90,12 +84,6 @@ presubmits:
     always_run: false
     optional: true
   - name: metal3-dev-env-integration-test-ubuntu-release-1-13
-    agent: jenkins
-    labels:
-      jenkins_operator: oci
-    always_run: false
-    optional: true
-  - name: metal3-dev-env-integration-test-ubuntu-release-1-12
     agent: jenkins
     labels:
       jenkins_operator: oci
