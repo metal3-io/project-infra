@@ -16,6 +16,6 @@ else
         --volume "${PWD}:${WORKDIR}:ro,z" \
         --entrypoint sh \
         --workdir "${WORKDIR}" \
-        docker.io/nvuillam/npm-groovy-lint:v19.0.2@sha256:103da339a6f0c03b09a3957c4f8ce07e4ae13432383c86c32ca59af119e6d2af \
+        docker.io/nvuillam/npm-groovy-lint:v19.0.3@sha256:d1849ebdd193401c6b63459ce8c9cd65eecd62df38a6fa8eae84fff533a76dec \
         "${WORKDIR}"/hack/groovylint.sh "$@"
 fi
