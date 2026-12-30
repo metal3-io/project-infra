@@ -507,72 +507,6 @@
         - timed: "0 8 * * 6" # Runs every Saturday at 8 AM (10 AM EET)
 
 - job-group:
-    name: capm3-release-1-12
-    capm3_target_branch: release-1-12
-    capi_version: v1beta1
-    capm3_version: v1beta1
-    capm3_release_branch: release-1.12
-    bmo_release_branch: release-0.12
-    jobs:
-    - capm3_e2e_integration_tests_prow
-    - capm3_e2e_integration_tests_prow:
-        job_prefix: metal3-periodic
-        triggers:
-        - timed: "30 4 * * *" # Runs every day at 4.30 UTC (6.30 EET)
-    - capm3_e2e_feature_tests_prow:
-        capm3_target_job: release-1-12-pivoting
-        ginkgo_focus: pivoting
-        num_nodes: 4
-    - capm3_e2e_feature_tests_prow:
-        job_prefix: metal3-periodic
-        capm3_target_job: release-1-12-pivoting
-        ginkgo_focus: pivoting
-        num_nodes: 4
-        exclude:
-        - image_os: ubuntu
-        triggers:
-        - timed: "30 15 * * *" # Runs every day at 15.30 UTC (17.30 EET)
-    - capm3_e2e_feature_tests_prow:
-        capm3_target_job: release-1-12-remediation
-        ginkgo_focus: remediation
-        num_nodes: 4
-    - capm3_e2e_feature_tests_prow:
-        job_prefix: metal3-periodic
-        capm3_target_job: release-1-12-remediation
-        ginkgo_focus: remediation
-        num_nodes: 4
-        exclude:
-        - image_os: ubuntu
-        triggers:
-        - timed: "30 17 * * *" # Runs every day at 17.30 UTC (19.30 EET)
-    - capm3_e2e_feature_tests_prow:
-        capm3_target_job: release-1-12-features
-        ginkgo_focus: features
-        num_nodes: 4
-    - capm3_e2e_feature_tests_prow:
-        job_prefix: metal3-periodic
-        capm3_target_job: release-1-12-features
-        ginkgo_focus: features
-        num_nodes: 4
-        exclude:
-        - image_os: ubuntu
-        triggers:
-        - timed: "30 19 * * *" # Runs every day at 19.30 UTC (21.30 EET)
-    - capm3_e2e_feature_tests_prow:
-        capm3_target_job: release-1-12-scalability
-        ginkgo_focus: scalability
-        num_nodes: 30
-    - capm3_e2e_feature_tests_prow:
-        job_prefix: metal3-periodic
-        capm3_target_job: release-1-12-scalability
-        ginkgo_focus: scalability
-        num_nodes: 30
-        exclude:
-        - image_os: ubuntu
-        triggers:
-        - timed: "0 4 * * *" # Runs every day at 4.00 UTC (6.00 EET)
-
-- job-group:
     name: clusterctl-upgrade
     exclude:
     - image_os: centos
@@ -599,11 +533,6 @@
             bmo_release_branch: release-0.13
             capi_version: v1beta2
             capm3_version: v1beta2
-        - release-1-12:
-            capm3_release_branch: release-1.12
-            bmo_release_branch: release-0.12
-            capi_version: v1beta1
-            capm3_version: v1beta1
     - capm3_e2e_clusterctl_upgrade_tests_prow:
         job_prefix: metal3-periodic
         capm3_target_branch:
@@ -635,14 +564,6 @@
             capm3_version: v1beta2
             triggers:
             - timed: "45 22 * * *" # Runs every day at 22.45 UTC (00.45 EET)
-        - release-1-12:
-            capm3_release_branch: release-1.12
-            bmo_release_branch: release-0.12
-            capi_version: v1beta1
-            capm3_version: v1beta1
-            triggers:
-            - timed: "30 22 * * *" # Runs every day at 22.30 UTC (00.30 EET)
-
 - job-group:
     name: k8s-upgrade-1-37-1-38
     k8s_versions: 1-37-1-38
@@ -720,32 +641,6 @@
         triggers:
         - timed: "45 2 * * *" # Runs every day at 2.45 UTC (4.45 EET)
 - job-group:
-    name: k8s-upgrade-1-35-1-36
-    k8s_versions: 1-35-1-36
-    k8s_version_upgrade_from: v1.35.6
-    k8s_version_upgrade_to: v1.36.2
-    capi_version: v1beta1
-    capm3_version: v1beta1
-    exclude:
-    - image_os: centos
-    jobs:
-    - capm3_e2e_k8s_upgrade_tests_prow:
-        capm3_release_branch: release-1.12
-        bmo_release_branch: release-0.12
-        capm3_target_branch: release-1-12
-        capi_version: v1beta1
-        capm3_version: v1beta1
-    - capm3_e2e_k8s_upgrade_tests_prow:
-        job_prefix: metal3-periodic
-        capm3_release_branch: release-1.12
-        bmo_release_branch: release-0.12
-        capm3_target_branch: release-1-12
-        capi_version: v1beta1
-        capm3_version: v1beta1
-        triggers:
-        - timed: "45 3 * * *" # Runs every day at 3.45 UTC (5.45 EET)
-
-- job-group:
     name: k8s-pre-release
     crictl_version: v1.34.0
     crio_version: v1.34.0
@@ -785,11 +680,9 @@
     - capm3-release-1-15
     - capm3-release-1-14
     - capm3-release-1-13
-    - capm3-release-1-12
     - clusterctl-upgrade
     - k8s-upgrade-1-37-1-38
     - k8s-upgrade-1-36-1-37
-    - k8s-upgrade-1-35-1-36
     - k8s-pre-release
 
 - job-group:
@@ -874,16 +767,6 @@
             - 'main'
             - 'release-1.13'
             - 'release-0.13'
-        - release-1-12:
-            capi_version: v1beta1
-            capm3_version: v1beta1
-            capm3_release_branch: release-1.12
-            bmo_release_branch: release-0.12
-            target_branches:
-            - 'main'
-            - 'release-1.12'
-            - 'release-0.12'
-
 - project:
     name: bmo
     # Default "type" of job is "pull", as in pull request,
