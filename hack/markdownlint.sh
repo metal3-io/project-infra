@@ -15,6 +15,6 @@ else
         --volume "${PWD}:/workdir:ro,z" \
         --entrypoint sh \
         --workdir /workdir \
-        docker.io/pipelinecomponents/markdownlint-cli2:0.12.0@sha256:a3977fba9814f10d33a1d69ae607dc808e7a6470b2ba03e84c17193c0791aac0 \
+        docker.io/pipelinecomponents/markdownlint-cli2:0.14.43@sha256:d76e73e0211774a277818d80f0cde921ed14d44e88ed1729ab1f1b4c4aee2a0e \
         /workdir/hack/markdownlint.sh "$@"
 fi
