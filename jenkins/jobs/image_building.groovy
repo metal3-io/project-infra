@@ -1,3 +1,11 @@
+// NOTE: when this job is triggered as a presubmit test (PR test command), only
+// the modifications related to the image building are tested: the "Build disk
+// image" stage is the only one that runs the code of the PR. There is no
+// presubmit test for modifications done to this pipeline or to the upload,
+// promote and verification processes. Those processes require infra
+// credentials, so they always run from the main branch and are restricted from
+// on demand PR tests.
+
 // Global variables
 def ci_git_url, ci_git_branch, ci_git_base, refspec
 def CURRENT_END_TIME, GRAFANA_VIEW
@@ -8,6 +16,21 @@ script {
     ci_git_branch = (env.PULL_PULL_SHA) ?: 'main'
     ci_git_base = (env.PULL_BASE_REF) ?: 'main'
     refspec = '+refs/heads/' + ci_git_base + ':refs/remotes/origin/' + ci_git_base + ' ' + ci_git_branch
+}
+
+// Check out the main branch of the CI repo into the "trusted" directory. Every
+// stage after the image build runs its scripts from there, so that the stages
+// that bind credentials do not run code from the PR under test.
+def checkoutTrusted(String url) {
+    dir('trusted') {
+        deleteDir()
+        checkout([
+            $class: 'GitSCM',
+            branches: [[name: 'main']],
+            doGenerateSubmoduleConfigurations: false,
+            userRemoteConfigs: [[url: url, refspec: '+refs/heads/main:refs/remotes/origin/main', credentialsId: 'metal3-clusterctl-github-token']]
+        ])
+    }
 }
 
 def START_TIME = currentBuild.getStartTimeInMillis()
@@ -74,6 +97,16 @@ pipeline {
                             }
                         }
                     }
+                    stage('Checkout CI Repo main') {
+                        options {
+                            timeout(time: 5, unit: 'MINUTES')
+                        }
+                        steps {
+                            script {
+                                checkoutTrusted(ci_git_url)
+                            }
+                        }
+                    }
                     stage('Upload the new CI Image to OCI candidate') {
                         options {
                             timeout(time: 30, unit: 'MINUTES')
@@ -91,7 +124,7 @@ pipeline {
                                     set -a +x
                                     . "$OCI_CLI_ENV_FILE"
                                     set +a -x
-                                    ./jenkins/image_building/upload-ci-image-oci.sh upload-candidate "$(cat image_name.txt)"
+                                    ./trusted/jenkins/image_building/upload-ci-image-oci.sh upload-candidate "$(cat image_name.txt)"
                                     '''
                                 }
                             }
@@ -108,12 +141,11 @@ pipeline {
                             echo "Testing new ${IMAGE_OS} node image"
                             withCredentials([string(credentialsId: 'metal3-clusterctl-github-token', variable: 'GITHUB_TOKEN')]) {
                                 script {
-                                    def imageName = readFile('image_name.txt').trim()
-
-                                    sh """
-                                    echo "Testing ${imageName}"
-                                    ./jenkins/image_building/verify-node-image.sh ${imageName}
-                                    """
+                                    // The image is in the workspace, not next to the trusted scripts
+                                    sh '''
+                                    echo "Testing $(cat image_name.txt)"
+                                    ./trusted/jenkins/image_building/verify-node-image.sh "$(cat image_name.txt)" "$(pwd)"
+                                    '''
                                 }
                             }
                         }
@@ -123,7 +155,7 @@ pipeline {
                                     // Collect the dev-env logs. All matrix cells use the same BUILD_TAG,
                                     // so add IMAGE_OS to the tarball name to keep one archive for each OS.
                                     sh """
-                                    ./jenkins/scripts/dynamic_worker_workflow/fetch_logs.sh || true
+                                    ./trusted/jenkins/scripts/dynamic_worker_workflow/fetch_logs.sh || true
                                     mv "logs-${env.BUILD_TAG}.tgz" "logs-${env.BUILD_TAG}-${IMAGE_OS}.tgz" || true
                                     """
                                     archiveArtifacts artifacts: "logs-${env.BUILD_TAG}-${IMAGE_OS}.tgz", allowEmptyArchive: true
@@ -134,6 +166,8 @@ pipeline {
                     stage('Verify the new CI image') {
                         agent { label "metal3ci-${IMAGE_OS}-staging" }
                         options {
+                            // This agent only needs the trusted checkout, not the PR code
+                            skipDefaultCheckout()
                             timeout(time: 2, unit: 'HOURS')
                         }
                         when {
@@ -144,9 +178,12 @@ pipeline {
                         }
                         steps {
                             echo "Testing new ${IMAGE_OS} CI image"
+                            script {
+                                checkoutTrusted(ci_git_url)
+                            }
                             withCredentials([string(credentialsId: 'metal3-clusterctl-github-token', variable: 'GITHUB_TOKEN')]) {
                                 script {
-                                    sh './jenkins/image_building/verify-ci-image.sh'
+                                    sh './trusted/jenkins/image_building/verify-ci-image.sh'
                                 }
                             }
                         }
@@ -175,7 +212,7 @@ pipeline {
                                     set -a +x
                                     . "$OCI_CLI_ENV_FILE"
                                     set +a -x
-                                    ./jenkins/image_building/upload-node-image-oci.sh upload-image "$(cat image_name.txt)"
+                                    ./trusted/jenkins/image_building/upload-node-image-oci.sh upload-image "$(cat image_name.txt)"
                                     '''
                                 }
                             }
@@ -200,7 +237,7 @@ pipeline {
                                     set -a +x
                                     . "$OCI_CLI_ENV_FILE"
                                     set +a -x
-                                    ./jenkins/image_building/upload-node-image-oci.sh generate-node-image-pars-if-missing "$(cat image_name.txt)"
+                                    ./trusted/jenkins/image_building/upload-node-image-oci.sh generate-node-image-pars-if-missing "$(cat image_name.txt)"
                                     '''
                                 }
                             }
@@ -227,7 +264,7 @@ pipeline {
                                     set -a +x
                                     . "$OCI_CLI_ENV_FILE"
                                     set +a -x
-                                    ./jenkins/image_building/upload-ci-image-oci.sh promote-candidate
+                                    ./trusted/jenkins/image_building/upload-ci-image-oci.sh promote-candidate
                                     '''
                                 }
                             }

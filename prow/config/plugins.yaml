@@ -178,6 +178,15 @@ triggers:
   - metal3-io
   # Enable prow to trigger GitHub workflows.
   trigger_github_workflows: true
+# A repo level trigger replaces the org level one, it is not merged with it.
+- repos:
+  - metal3-io/project-infra
+  trigger_github_workflows: true
+  # Only metal3-io org members can trigger tests: repo collaborators are not
+  # trusted and /ok-to-test is ignored, because the jobs of this repo use infra
+  # credentials.
+  only_org_members: true
+  ignore_ok_to_test: true
 
 milestone_applier:
   metal3-io/cluster-api-provider-metal3:

@@ -25,3 +25,26 @@ Job definitions for the Jenkins side live in this repo's
 reference pipeline scripts in the [`jenkins/jobs/`](jenkins/jobs/) directory.
 See [`jenkins/jobs/jjb/defaults.yml`](jenkins/jobs/jjb/defaults.yml) for the
 exact pipeline-to-script mapping.
+
+## Review and testing in project-infra
+
+The jobs of this repository use infra credentials, so triggering tests here is
+more restricted than in the other Metal3 repositories. The rules are set by
+the `metal3-io/project-infra` entry under `triggers` in
+[`prow/config/plugins.yaml`](prow/config/plugins.yaml).
+
+- Only members of the `metal3-io` GitHub organization can trigger tests.
+  Repository collaborators who are not organization members cannot.
+- `/ok-to-test` is ignored. A PR from someone outside the organization is never
+  marked as trusted, and its author cannot trigger tests.
+- To test such a PR, an organization member reviews the changes and comments
+  `/test all` or `/test <job>`. This has to be repeated after every push.
+- The same applies to PRs opened by bots, such as Renovate and Dependabot.
+- Review is not affected: `/lgtm` and `/approve` still follow the `OWNERS`
+  file.
+
+The image building jobs (`metal3-ci-image-building` and
+`metal3-node-image-building`) have one more limit. On a PR they only test
+changes to the image build itself. The pipeline script and the upload, promote
+and verification steps always run from `main`, because they use infra
+credentials.
