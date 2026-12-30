@@ -27,6 +27,6 @@ else
         --volume "${PWD}:${WORKDIR}:ro,z" \
         --entrypoint sh \
         --workdir "${WORKDIR}" \
-        ghcr.io/streetsidesoftware/cspell:10.3.6@sha256:500d11c35b395100243ccb7ec74dc397a3b1ef17988a1c7dc869c2b0e2d7de59 \
+        ghcr.io/streetsidesoftware/cspell:10.7.0@sha256:717c583d37631d329fc58c41319e8dddfb647b85af22ee259d7dadff11c15400 \
         "${WORKDIR}"/hack/spellcheck.sh "$@"
 fi
