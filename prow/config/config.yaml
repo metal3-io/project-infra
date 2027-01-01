@@ -24,10 +24,10 @@ plank:
         path_strategy: explicit
       s3_credentials_secret: s3-credentials
       utility_images:
-        clonerefs: us-docker.pkg.dev/k8s-infra-prow/images/clonerefs:v20261130-d4b241491
-        entrypoint: us-docker.pkg.dev/k8s-infra-prow/images/entrypoint:v20261130-d4b241491
-        initupload: us-docker.pkg.dev/k8s-infra-prow/images/initupload:v20261130-d4b241491
-        sidecar: us-docker.pkg.dev/k8s-infra-prow/images/sidecar:v20261130-d4b241491
+        clonerefs: us-docker.pkg.dev/k8s-infra-prow/images/clonerefs:v20261230-39da4b279
+        entrypoint: us-docker.pkg.dev/k8s-infra-prow/images/entrypoint:v20261230-39da4b279
+        initupload: us-docker.pkg.dev/k8s-infra-prow/images/initupload:v20261230-39da4b279
+        sidecar: us-docker.pkg.dev/k8s-infra-prow/images/sidecar:v20261230-39da4b279
       resources:
         clonerefs:
           requests:
