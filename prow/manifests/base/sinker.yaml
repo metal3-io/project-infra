@@ -18,7 +18,7 @@ spec:
       serviceAccountName: "sinker"
       containers:
       - name: sinker
-        image: us-docker.pkg.dev/k8s-infra-prow/images/sinker:v20261130-d4b241491
+        image: us-docker.pkg.dev/k8s-infra-prow/images/sinker:v20261230-39da4b279
         args:
         - --config-path=/etc/config/config.yaml
         - --dry-run=false
