@@ -95,7 +95,7 @@ periodics:
     base_ref: main
   spec:
     containers:
-    - image: docker.io/alpine/curl:8.22.0@sha256:d7720f8cffb47e7a80d01fb2c1b38562fab0e436948537e9b77dc312d29d12d6
+    - image: docker.io/alpine/curl:8.24.0@sha256:c0385d58fcf456154d1fb1570dcccc4447bd2ca73c4130f2ecb85a37a5af53ac
       command:
       - sh
       args:
