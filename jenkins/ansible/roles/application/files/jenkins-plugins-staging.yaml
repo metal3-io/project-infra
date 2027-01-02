@@ -10,7 +10,7 @@ apache-httpcomponents-client-5-api:
 asm-api:
   version: 9.11.1-226.vff833a_e4c58e
 bootstrap5-api:
-  version: 5.3.9-1156.va_4c7fef67c56
+  version: 5.3.9-1186.v532617620c70
 bouncycastle-api:
   version: 2.30.1.87-312.v7904f076cdfd
 branch-api:
@@ -34,31 +34,31 @@ commons-text-api:
 config-file-provider:
   version: 1016.v45ec4d9795b_c
 configuration-as-code:
-  version: 2160.v83dd55ee0c65
+  version: 2166.v72b_0b_61a_8482
 configuration-as-code-groovy:
   version: '1.1'
 credentials:
-  version: 1526.v40935b_b_7199d
+  version: 1529.v0a_e9c32e06fe
 credentials-binding:
   version: 728.v902a_273b_8947
 dark-theme:
-  version: 720.vb_5f22549e48a_
+  version: 722.v9246cf8e6c3b_
 display-url-api:
   version: 2.226.vff1391f4a_9c4
 durable-task:
   version: 693.v48cb_3a_dd448a_
 echarts-api:
-  version: 6.1.0-1396.v0cc8ccf1dfee
+  version: 6.1.0-1482.vc075ff47c1d6
 eddsa-api:
   version: 0.3.0.1-29.v67e9a_1c969b_b_
 extended-read-permission:
   version: 92.v1b_f0c20b_75db_
 favorite:
-  version: 2.295.v017616f2a_22f
+  version: 2.299.v68e4075cf9e9
 font-awesome-api:
   version: 7.3.1-1013.v0835a_879ec6d
 git:
-  version: 5.11.1
+  version: 5.12.0
 git-client:
   version: 6.7.3
 github:
@@ -86,7 +86,7 @@ jakarta-activation-api:
 jakarta-mail-api:
   version: 2.1.5-1
 jakarta-xml-bind-api:
-  version: 4.0.9-19.v2b_a_5b_44d9a_1c
+  version: 4.0.10-25.v1543a_f1023f1
 javax-activation-api:
   version: 1.2.0-8
 javax-mail-api:
@@ -96,13 +96,13 @@ jaxb:
 jdk-tool:
   version: 105.v6cc391d48d4c
 jersey2-api:
-  version: 2.48-180.ve47b_264f849b_
+  version: 2.48-190.v0f52f2659580
 jersey3-api:
   version: 3.1.11-4.v77818819c2e1
 jjwt-api:
   version: 0.13.0-141.vd58b_a_9592b_6c
 job-dsl:
-  version: 3759.v91c1108cc4dd
+  version: 3775.vcb_e6f48888f3
 joda-time-api:
   version: 2.15.2-217.veb_c26565f52f
 jquery3-api:
@@ -166,9 +166,9 @@ pipeline-stage-view:
 plain-credentials:
   version: 199.v9f8e1f741799
 plugin-util-api:
-  version: 7.1450.v332b_9d8a_c2df
+  version: 7.1472.v8a_c550f659dc
 prism-api:
-  version: 1.30.0-856.va_76f3333a_226
+  version: 1.30.0-895.v7e4f4da_fc50b_
 pubsub-light:
   version: '1.19'
 resource-disposer:
@@ -204,7 +204,7 @@ token-macro:
 trilead-api:
   version: 2.284.v1974ea_324382
 variant:
-  version: 70.va_d9f17f859e0
+  version: 88.ve669a_7ecb_e39
 view-job-filters:
   version: 408.vb_ca_5e798e5b_5
 woodstox-core-api:
@@ -214,7 +214,7 @@ workflow-api:
 workflow-basic-steps:
   version: 1135.va_71e373564a_3
 workflow-cps:
-  version: 4408.vea_33348fc2a_f
+  version: 4410.vb_cd9345ec5d5
 workflow-durable-task-step:
   version: 1479.v56e587f413a_7
 workflow-job:
